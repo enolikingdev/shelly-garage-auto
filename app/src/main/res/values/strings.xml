@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Garage</string>
+    <string name="open_garage">Open garage</string>
+    <string name="car_not_configured">Not configured yet. Open the app on your phone and enter your Shelly Cloud details.</string>
+    <string name="status_sending">Sending…</string>
+    <string name="status_sent">Sent ✓</string>
+    <string name="status_error">Error: %1$s</string>
+    <string name="settings_help">Shelly app → User settings → Authorization cloud key shows the server URL and the key. The device ID is under the device\'s Device information.</string>
+    <string name="server_hint">Server URL (e.g. https://shelly-42-eu.shelly.cloud)</string>
+    <string name="auth_key_hint">Cloud auth key</string>
+    <string name="device_id_hint">Device ID</string>
+    <string name="channel_hint">Channel (usually 0)</string>
+    <string name="save">Save</string>
+    <string name="test">Test (this opens the garage!)</string>
+    <string name="saved">Saved</string>
+    <string name="fill_all_fields">Fill in the server, auth key and device ID.</string>
+</resources>
