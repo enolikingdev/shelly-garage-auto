@@ -1,5 +1,6 @@
 package io.github.enolikingdev.shellygarage
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
@@ -7,6 +8,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.textfield.TextInputEditText
+import io.github.enolikingdev.shellygarage.arrival.ArrivalActivity
 import io.github.enolikingdev.shellygarage.shelly.SettingsStore
 import io.github.enolikingdev.shellygarage.shelly.ShellyCloudClient
 import io.github.enolikingdev.shellygarage.shelly.ShellyConfig
@@ -42,6 +44,10 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.save).setOnClickListener {
             store.save(readForm())
             Toast.makeText(this, R.string.saved, Toast.LENGTH_SHORT).show()
+        }
+
+        findViewById<Button>(R.id.arrival).setOnClickListener {
+            startActivity(Intent(this, ArrivalActivity::class.java))
         }
 
         val test = findViewById<Button>(R.id.test)

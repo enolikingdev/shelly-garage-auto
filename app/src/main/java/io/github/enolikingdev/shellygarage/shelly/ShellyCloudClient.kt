@@ -29,6 +29,8 @@ object ShellyCloudClient {
         .connectTimeout(10, TimeUnit.SECONDS)
         .readTimeout(10, TimeUnit.SECONDS)
         .callTimeout(15, TimeUnit.SECONDS)
+        // Never resend by itself: a second pulse could stop or close the gate.
+        .retryOnConnectionFailure(false)
         .build()
 
     /** Turns the relay on. Configure an auto-off timer on the Shelly to get a short pulse. */

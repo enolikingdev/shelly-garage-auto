@@ -13,16 +13,27 @@ android {
         applicationId = "io.github.enolikingdev.shellygarage"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toInt() ?: 1
+        versionName = "1.1"
+    }
+
+    // CI signs with a stable key from the repository secrets, so updates install over each other.
+    val ciKeystore = System.getenv("KEYSTORE_FILE")
+    if (ciKeystore != null) {
+        signingConfigs.create("ci") {
+            storeFile = file(ciKeystore)
+            storeType = "PKCS12"
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = "shellygarage"
+            keyPassword = System.getenv("KEYSTORE_PASSWORD")
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Personal sideloaded app: sign release with the debug key so it installs
-            // without setting up a keystore. Replace with your own key if you prefer.
-            signingConfig = signingConfigs.getByName("debug")
+            // Local builds fall back to the debug key so they install without a keystore.
+            signingConfig = signingConfigs.findByName("ci") ?: signingConfigs.getByName("debug")
         }
     }
 
@@ -50,4 +61,6 @@ dependencies {
     implementation("com.google.android.material:material:1.13.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+
+    testImplementation("junit:junit:4.13.2")
 }
