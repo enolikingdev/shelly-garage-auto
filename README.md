@@ -21,7 +21,7 @@ Then collect:
 
 | Value | Where to find it |
 |---|---|
-| Server URL | Shelly app → User settings → Authorization cloud key (e.g. `https://shelly-42-eu.shelly.cloud`) |
+| Server URL | control.shelly.cloud → profile picture → Edit profile info → Home Settings → Cloud Key (e.g. `https://shelly-42-eu.shelly.cloud`) |
 | Auth key | Same place |
 | Device ID | Device → Settings → Device information |
 | Channel | Relay number, usually `0` |
@@ -37,8 +37,8 @@ You need [Android Studio](https://developer.android.com/studio). It ships with t
 1. **File → Open**, and pick this folder. Let Gradle sync.
 2. Connect your phone with USB debugging on, then press **Run**.
    For a standalone APK, use **Build → Generate App Bundles or APKs → Build APK(s)**.
-3. Open **Garage** on the phone and enter the values from step 1. **Save**.
-   **Test** sends a real command, so the garage will open.
+3. Open **Garage** on the phone and tap **Settings** and enter the values from step 1. **Save**.
+   **Open garage** on the home screen sends a real command, so the garage will open.
 
 GitHub Actions also builds an APK on every push (**Actions → Build APK → Artifacts**).
 
@@ -85,7 +85,8 @@ in the zone can answer it.
 
 ```
 app/src/main/java/io/github/enolikingdev/shellygarage/
-├── MainActivity.kt            # phone settings screen
+├── MainActivity.kt            # phone home screen with the open button
+├── SettingsActivity.kt        # Shelly Cloud details
 ├── arrival/                   # zone, car Bluetooth, spoken question
 ├── car/
 │   ├── GarageCarAppService.kt # Android Auto entry point

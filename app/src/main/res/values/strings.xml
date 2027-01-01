@@ -6,15 +6,14 @@
     <string name="status_sending">Sending…</string>
     <string name="status_sent">Sent ✓</string>
     <string name="status_error">Error: %1$s</string>
-    <string name="settings_help">Shelly app → User settings → Authorization cloud key shows the server URL and the key. The device ID is under the device\'s Device information.</string>
+    <string name="settings_help">Shelly Cloud (control.shelly.cloud): profile picture → Edit profile info → Home Settings → Cloud Key → Get key. The device ID is under the device\'s Device information.</string>
     <string name="server_hint">Server URL (e.g. https://shelly-42-eu.shelly.cloud)</string>
     <string name="auth_key_hint">Cloud auth key</string>
     <string name="device_id_hint">Device ID</string>
     <string name="channel_hint">Channel (usually 0)</string>
     <string name="save">Save</string>
-    <string name="test">Test (this opens the garage!)</string>
     <string name="saved">Saved</string>
-    <string name="fill_all_fields">Fill in the server, auth key and device ID.</string>
+    <string name="fill_all_fields">Enter the auth key and device ID in the settings first.</string>
 
     <string name="arrival_title">Arrival question</string>
     <string name="arrival_help">When a chosen car is connected and you reach the zone, the phone asks in Hungarian whether to open the garage. It opens only if you say “igen” or tap Open.</string>
@@ -59,4 +58,5 @@
     <string name="recognizer_help">Permissions → Microphone: this app needs it too, because it listens to your answer.</string>
     <string name="no_store">Play Store not found. Install Google speech services.</string>
     <string name="ask_cannot_listen">Cannot listen right now (error %1$d). Use the buttons.</string>
+    <string name="settings_title">Settings</string>
 </resources>

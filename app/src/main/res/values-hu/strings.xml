@@ -6,15 +6,14 @@
     <string name="status_sending">Küldés…</string>
     <string name="status_sent">Elküldve ✓</string>
     <string name="status_error">Hiba: %1$s</string>
-    <string name="settings_help">Shelly app → Felhasználói beállítások → Authorization cloud key: itt látod a szerver címét és a kulcsot. Az eszköz ID az eszköz Device information részénél van.</string>
+    <string name="settings_help">control.shelly.cloud: profilkép → Edit profile info → Home Settings → Cloud Key → Get key. Az eszköz ID az eszköz Device information részénél van.</string>
     <string name="server_hint">Szerver URL (pl. https://shelly-42-eu.shelly.cloud)</string>
     <string name="auth_key_hint">Cloud auth key</string>
     <string name="device_id_hint">Eszköz ID</string>
     <string name="channel_hint">Csatorna (általában 0)</string>
     <string name="save">Mentés</string>
-    <string name="test">Teszt (kinyitja a garázst!)</string>
     <string name="saved">Elmentve</string>
-    <string name="fill_all_fields">Töltsd ki a szervert, az auth key-t és az eszköz ID-t.</string>
+    <string name="fill_all_fields">Előbb add meg a beállításokban a kulcsot és az eszköz ID-t.</string>
 
     <string name="arrival_title">Kérdés érkezéskor</string>
     <string name="arrival_help">Ha a kiválasztott autó csatlakozik, és beérsz a zónába, a telefon megkérdezi, hogy nyissa-e a garázst. Csak akkor nyit, ha azt mondod, hogy „igen”, vagy a Nyitás gombra nyomsz.</string>
@@ -59,4 +58,5 @@
     <string name="recognizer_help">Engedélyek → Mikrofon: ennek az appnak is kell, mert ez hallgatja a válaszod.</string>
     <string name="no_store">Nincs Play Áruház. Telepítsd a Google beszédszolgáltatását.</string>
     <string name="ask_cannot_listen">Most nem hallak (hibakód: %1$d). Használd a gombokat.</string>
+    <string name="settings_title">Beállítások</string>
 </resources>

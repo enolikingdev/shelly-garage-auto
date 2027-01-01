@@ -12,7 +12,7 @@ class SettingsStore(context: Context) {
         .getSharedPreferences("shelly", Context.MODE_PRIVATE)
 
     fun load(): ShellyConfig = ShellyConfig(
-        server = prefs.getString(KEY_SERVER, "").orEmpty(),
+        server = prefs.getString(KEY_SERVER, null)?.ifBlank { null } ?: DEFAULT_SERVER,
         authKey = prefs.getString(KEY_AUTH, "").orEmpty(),
         deviceId = prefs.getString(KEY_DEVICE, "").orEmpty(),
         channel = prefs.getInt(KEY_CHANNEL, 0),
@@ -26,6 +26,8 @@ class SettingsStore(context: Context) {
     }
 
     private companion object {
+        /** Not a secret; can be changed in the settings. */
+        const val DEFAULT_SERVER = "https://shelly-187-eu.shelly.cloud"
         const val KEY_SERVER = "server"
         const val KEY_AUTH = "auth_key"
         const val KEY_DEVICE = "device_id"
