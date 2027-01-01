@@ -59,4 +59,10 @@
     <string name="no_store">Play Store not found. Install Google speech services.</string>
     <string name="ask_cannot_listen">Cannot listen right now (error %1$d). Use the buttons.</string>
     <string name="settings_title">Settings</string>
+    <string name="light_id_hint">Light device ID (on while the garage is open)</string>
+    <string name="door_closed">The garage is closed</string>
+    <string name="door_open">The garage is open</string>
+    <string name="door_unknown">Garage state unknown</string>
+    <string name="ask_checking">Checking the garage…</string>
+    <string name="ask_door_unknown">I can’t tell whether the garage is open. If it is closed, tap Open.</string>
 </resources>

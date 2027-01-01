@@ -62,6 +62,11 @@ Set it up on the phone under **Arrival question**. **Test mode** is on by defaul
 The app sends one command per approach and never resends it, because a second pulse could stop or close the gate.
 The gate position is stored only on the phone.
 
+The relay works like a push button, so on an open door it would close it. If a light on another Shelly
+is switched by a door sensor (on while the garage is open), enter its device ID in the settings.
+The app then checks it first: it sends nothing when the garage is open, and a spoken yes counts
+only when the garage is surely closed. Without this, only the button opens.
+
 The question also appears on the lock screen, so anyone holding the phone in a connected car
 in the zone can answer it.
 

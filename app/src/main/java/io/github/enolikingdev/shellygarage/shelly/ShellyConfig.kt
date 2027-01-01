@@ -7,6 +7,8 @@ data class ShellyConfig(
     val authKey: String,
     val deviceId: String,
     val channel: Int = 0,
+    /** The light that is on while the garage is open; blank if there is none. */
+    val lightId: String = "",
 ) {
     val isComplete: Boolean
         get() = server.isNotBlank() && authKey.isNotBlank() && deviceId.isNotBlank()

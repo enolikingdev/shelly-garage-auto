@@ -59,4 +59,10 @@
     <string name="no_store">Nincs Play Áruház. Telepítsd a Google beszédszolgáltatását.</string>
     <string name="ask_cannot_listen">Most nem hallak (hibakód: %1$d). Használd a gombokat.</string>
     <string name="settings_title">Beállítások</string>
+    <string name="light_id_hint">Világítás eszköz ID (nyitott garázsnál ég)</string>
+    <string name="door_closed">A garázs csukva van</string>
+    <string name="door_open">A garázs nyitva van</string>
+    <string name="door_unknown">A garázs állapota ismeretlen</string>
+    <string name="ask_checking">Megnézem a garázst…</string>
+    <string name="ask_door_unknown">Nem tudom, hogy nyitva van-e. Ha csukva van, nyomd meg a Nyitás gombot.</string>
 </resources>

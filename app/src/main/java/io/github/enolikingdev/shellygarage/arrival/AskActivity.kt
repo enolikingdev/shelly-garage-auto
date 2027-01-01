@@ -22,9 +22,15 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import io.github.enolikingdev.shellygarage.R
+import io.github.enolikingdev.shellygarage.shelly.Door
 import io.github.enolikingdev.shellygarage.shelly.SettingsStore
 import io.github.enolikingdev.shellygarage.shelly.ShellyCloudClient
+import io.github.enolikingdev.shellygarage.shelly.ShellyConfig
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
 
 /** Asks out loud whether to open, listens for the answer, and sends at most one command. */
@@ -38,6 +44,7 @@ class AskActivity : AppCompatActivity() {
     private val handler = Handler(Looper.getMainLooper())
     private var tts: TextToSpeech? = null
     private var recognizer: SpeechRecognizer? = null
+    private lateinit var firstCheck: Deferred<Door>
     private var attempts = 0
     private var decided = false
     private var trial = false
@@ -68,9 +75,12 @@ class AskActivity : AppCompatActivity() {
         status = findViewById(R.id.ask_status)
         yes = findViewById(R.id.ask_yes)
         no = findViewById(R.id.ask_no)
-        yes.setOnClickListener { store.log("Válasz: Nyitás gomb"); open() }
+        yes.setOnClickListener { store.log("Válasz: Nyitás gomb"); open(spoken = false) }
         no.setOnClickListener { store.log("Válasz: Nem gomb"); decline() }
 
+        firstCheck = lifecycleScope.async {
+            ShellyCloudClient.door(SettingsStore(this@AskActivity).load())
+        }
         audio = getSystemService(AudioManager::class.java)
         audio.requestAudioFocus(focus)
         handler.postDelayed({ if (!decided) { store.log("Nem jött válasz"); finish() } }, VALID_MILLIS)
@@ -103,7 +113,17 @@ class AskActivity : AppCompatActivity() {
                 if (id == LAST_WORDS) handler.post { finish() }
             }
         })
-        say("Nyissam a garázst?", QUESTION)
+        lifecycleScope.launch {
+            val door = withTimeoutOrNull(FIRST_CHECK_MILLIS) { firstCheck.await() }
+            when {
+                decided -> Unit
+                door == Door.OPEN -> if (decide()) {
+                    store.log("Már nyitva volt, nem kérdeztem")
+                    alreadyOpen()
+                }
+                else -> say("Nyissam a garázst?", QUESTION)
+            }
+        }
     }
 
     private fun say(text: String, id: String) {
@@ -143,7 +163,7 @@ class AskActivity : AppCompatActivity() {
             val heard = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION).orEmpty()
             store.log("Ezt értettem: ${heard.joinToString(" / ")}")
             when (AnswerParser.parse(heard)) {
-                Answer.YES -> open()
+                Answer.YES -> open(spoken = true)
                 Answer.NO -> decline()
                 Answer.UNKNOWN -> retry()
             }
@@ -178,7 +198,7 @@ class AskActivity : AppCompatActivity() {
             store.log("A beszédfelismerőnek nincs mikrofonengedélye")
         }
         status.text = getString(R.string.ask_cannot_listen, error)
-        tts?.speak("Most nem hallak. Használd a gombokat.", TextToSpeech.QUEUE_FLUSH, null, NOTICE)
+        notice("Most nem hallak. Használd a gombokat.")
     }
 
     private fun decline() {
@@ -187,35 +207,97 @@ class AskActivity : AppCompatActivity() {
         say("Rendben, nem nyitom.", LAST_WORDS)
     }
 
-    private fun open() {
+    /**
+     * The relay is a push button: it would close an open door and stop a moving one. So the door
+     * is checked first, and a spoken yes only counts when it is surely closed.
+     */
+    private fun open(spoken: Boolean) {
         if (!decide()) return
-        if (trial || store.testMode) {
-            store.log("Teszt: most nyitnám, de nem küldtem semmit")
-            status.setText(R.string.ask_test_result)
-            say("Teszt mód. Most nyitnám a garázst.", LAST_WORDS)
-            return
-        }
         val config = SettingsStore(this).load()
+        val testing = trial || store.testMode
+        status.setText(R.string.ask_checking)
+        lifecycleScope.launch {
+            val door = ShellyCloudClient.door(config)
+            store.log("Garázs állapota: ${describe(door)}")
+            when {
+                door == Door.OPEN -> alreadyOpen()
+                testing -> {
+                    store.log("Teszt: most nyitnám, de nem küldtem semmit")
+                    status.setText(R.string.ask_test_result)
+                    say(
+                        if (door == Door.CLOSED) "Teszt mód. Most nyitnám a garázst."
+                        else "Teszt mód. Nem tudom, hogy nyitva van-e a garázs.",
+                        LAST_WORDS,
+                    )
+                }
+                door == Door.UNKNOWN && spoken -> askForButton()
+                else -> press(config)
+            }
+        }
+    }
+
+    private suspend fun press(config: ShellyConfig) {
         if (!config.isComplete) {
             fail("nincsenek kitöltve a Shelly adatok")
             return
         }
-        // A second pulse could stop or close the gate, so one command per window and no retry.
+        // A second pulse could stop or close the door, so one command per window and no retry.
         if (!store.claimOpen(System.currentTimeMillis(), OPEN_WINDOW_MILLIS)) {
             fail("egy percen belül már ment parancs")
             return
         }
         status.setText(R.string.status_sending)
-        lifecycleScope.launch {
-            when (val result = ShellyCloudClient.turnOn(config)) {
-                ShellyCloudClient.Result.Success -> {
-                    store.log("Nyitás elküldve")
-                    status.setText(R.string.status_sent)
-                    say("Nyitom a garázst.", LAST_WORDS)
-                }
-                is ShellyCloudClient.Result.Failure -> fail(result.detail)
+        when (val result = ShellyCloudClient.turnOn(config)) {
+            ShellyCloudClient.Result.Success -> {
+                store.log("Nyitás elküldve")
+                status.setText(R.string.status_sent)
+                confirm(config)
             }
+            is ShellyCloudClient.Result.Failure -> fail(result.detail)
         }
+    }
+
+    /** The light follows the door 1-2 seconds after it starts to move. */
+    private suspend fun confirm(config: ShellyConfig) {
+        var door = Door.UNKNOWN
+        repeat(2) {
+            if (door == Door.OPEN) return@repeat
+            delay(DOOR_REACTS_MILLIS)
+            door = ShellyCloudClient.door(config)
+        }
+        store.log("Nyitás után: ${describe(door)}")
+        when (door) {
+            Door.OPEN -> {
+                status.setText(R.string.door_open)
+                say("Nyílik a garázs.", LAST_WORDS)
+            }
+            Door.CLOSED -> fail("nem indult el az ajtó")
+            Door.UNKNOWN -> say("Elküldtem a nyitást.", LAST_WORDS)
+        }
+    }
+
+    private fun alreadyOpen() {
+        status.setText(R.string.door_open)
+        say("A garázs már nyitva van.", LAST_WORDS)
+    }
+
+    /** Takes back the decision, so the driver can look at the door and use the button. */
+    private fun askForButton() {
+        decided = false
+        yes.isEnabled = true
+        no.isEnabled = true
+        status.setText(R.string.ask_door_unknown)
+        notice("Nem tudom, hogy nyitva van-e a garázs. Ha csukva van, nyomd meg a Nyitás gombot.")
+    }
+
+    private fun notice(text: String) {
+        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, NOTICE)
+    }
+
+    private fun describe(door: Door) = when (door) {
+        Door.OPEN -> "nyitva"
+        Door.CLOSED -> "csukva"
+        Door.UNKNOWN -> "ismeretlen"
     }
 
     private fun fail(detail: String) {
@@ -247,6 +329,8 @@ class AskActivity : AppCompatActivity() {
     companion object {
         const val VALID_MILLIS = 120_000L
         private const val OPEN_WINDOW_MILLIS = 60_000L
+        private const val FIRST_CHECK_MILLIS = 4_000L
+        private const val DOOR_REACTS_MILLIS = 2_500L
         private const val EXTRA_CREATED = "created"
         private const val EXTRA_TRIAL = "trial"
         private const val QUESTION = "question"

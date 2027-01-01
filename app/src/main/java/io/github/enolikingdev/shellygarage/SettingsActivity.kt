@@ -15,6 +15,7 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var authKey: TextInputEditText
     private lateinit var deviceId: TextInputEditText
     private lateinit var channel: TextInputEditText
+    private lateinit var lightId: TextInputEditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,6 +25,7 @@ class SettingsActivity : AppCompatActivity() {
         authKey = findViewById(R.id.auth_key)
         deviceId = findViewById(R.id.device_id)
         channel = findViewById(R.id.channel)
+        lightId = findViewById(R.id.light_id)
 
         val store = SettingsStore(this)
         store.load().let {
@@ -31,6 +33,7 @@ class SettingsActivity : AppCompatActivity() {
             authKey.setText(it.authKey)
             deviceId.setText(it.deviceId)
             channel.setText(it.channel.toString())
+            lightId.setText(it.lightId)
         }
 
         findViewById<Button>(R.id.save).setOnClickListener {
@@ -45,5 +48,6 @@ class SettingsActivity : AppCompatActivity() {
         authKey = authKey.text?.toString().orEmpty(),
         deviceId = deviceId.text?.toString().orEmpty(),
         channel = channel.text?.toString()?.trim()?.toIntOrNull() ?: 0,
+        lightId = lightId.text?.toString().orEmpty(),
     )
 }

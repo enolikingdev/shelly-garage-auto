@@ -16,6 +16,7 @@ class SettingsStore(context: Context) {
         authKey = prefs.getString(KEY_AUTH, "").orEmpty(),
         deviceId = prefs.getString(KEY_DEVICE, "").orEmpty(),
         channel = prefs.getInt(KEY_CHANNEL, 0),
+        lightId = prefs.getString(KEY_LIGHT, "").orEmpty(),
     )
 
     fun save(config: ShellyConfig) = prefs.edit {
@@ -23,6 +24,7 @@ class SettingsStore(context: Context) {
         putString(KEY_AUTH, config.authKey.trim())
         putString(KEY_DEVICE, config.deviceId.trim())
         putInt(KEY_CHANNEL, config.channel)
+        putString(KEY_LIGHT, config.lightId.trim())
     }
 
     private companion object {
@@ -32,5 +34,6 @@ class SettingsStore(context: Context) {
         const val KEY_AUTH = "auth_key"
         const val KEY_DEVICE = "device_id"
         const val KEY_CHANNEL = "channel"
+        const val KEY_LIGHT = "light_id"
     }
 }
