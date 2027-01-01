@@ -60,7 +60,7 @@ class ArrivalService : Service(), LocationListener {
         if (detector != null) return
         val target = store.gate
         if (target == null) {
-            store.log("Nincs megadva a kapu helye")
+            store.log("Nincs megadva a garázs helye")
             stopSelf()
             return
         }
@@ -89,7 +89,7 @@ class ArrivalService : Service(), LocationListener {
         val distance = location.distanceTo(target)
         val accuracy = if (location.hasAccuracy()) location.accuracy else Float.MAX_VALUE
         if (detector?.onLocation(distance, accuracy) == true) {
-            store.log("Megérkezés, ${distance.toInt()} m-re a kaputól")
+            store.log("Megérkezés, ${distance.toInt()} m-re a garázstól")
             ask(trial = false)
         }
         requestUpdates(ArrivalDetector.intervalMillis(distance, store.radiusMeters.toFloat()))

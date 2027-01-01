@@ -52,7 +52,7 @@ Android Auto only lists Play Store apps by default. To show a sideloaded app:
 
 ## Arrival question (optional)
 
-The phone can ask **"Nyissam a kaput?"** (Hungarian for "Shall I open the gate?") when you get home:
+The phone can ask **"Nyissam a garázst?"** (Hungarian for "Shall I open the garage?") when you get home:
 
 1. A chosen car connects over Bluetooth, and the app starts watching the GPS position.
 2. You enter the zone after being outside it. Leaving home never triggers the question.

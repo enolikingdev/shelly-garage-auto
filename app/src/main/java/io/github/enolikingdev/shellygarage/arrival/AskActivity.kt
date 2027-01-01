@@ -103,7 +103,7 @@ class AskActivity : AppCompatActivity() {
                 if (id == LAST_WORDS) handler.post { finish() }
             }
         })
-        say("Nyissam a kaput?", QUESTION)
+        say("Nyissam a garázst?", QUESTION)
     }
 
     private fun say(text: String, id: String) {
@@ -168,7 +168,7 @@ class AskActivity : AppCompatActivity() {
     }
 
     private fun retry() {
-        if (attempts < 2) say("Nem értettem. Nyissam a kaput?", QUESTION)
+        if (attempts < 2) say("Nem értettem. Nyissam a garázst?", QUESTION)
         else status.setText(R.string.ask_use_buttons)
     }
 
@@ -192,7 +192,7 @@ class AskActivity : AppCompatActivity() {
         if (trial || store.testMode) {
             store.log("Teszt: most nyitnám, de nem küldtem semmit")
             status.setText(R.string.ask_test_result)
-            say("Teszt mód. Most nyitnám a kaput.", LAST_WORDS)
+            say("Teszt mód. Most nyitnám a garázst.", LAST_WORDS)
             return
         }
         val config = SettingsStore(this).load()
@@ -211,7 +211,7 @@ class AskActivity : AppCompatActivity() {
                 ShellyCloudClient.Result.Success -> {
                     store.log("Nyitás elküldve")
                     status.setText(R.string.status_sent)
-                    say("Nyitom a kaput.", LAST_WORDS)
+                    say("Nyitom a garázst.", LAST_WORDS)
                 }
                 is ShellyCloudClient.Result.Failure -> fail(result.detail)
             }
@@ -221,7 +221,7 @@ class AskActivity : AppCompatActivity() {
     private fun fail(detail: String) {
         store.log("Nem sikerült: $detail")
         status.text = getString(R.string.status_error, detail)
-        say("Nem biztos, hogy sikerült. Nézd meg a kaput.", LAST_WORDS)
+        say("Nem biztos, hogy sikerült. Nézd meg a garázst.", LAST_WORDS)
     }
 
     /** True only for the first decision, whether it came by voice or button. */

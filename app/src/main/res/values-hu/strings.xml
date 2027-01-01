@@ -17,13 +17,13 @@
     <string name="fill_all_fields">Töltsd ki a szervert, az auth key-t és az eszköz ID-t.</string>
 
     <string name="arrival_title">Kérdés érkezéskor</string>
-    <string name="arrival_help">Ha a kiválasztott autó csatlakozik, és beérsz a zónába, a telefon megkérdezi, hogy nyissa-e a kaput. Csak akkor nyit, ha azt mondod, hogy „igen”, vagy a Nyitás gombra nyomsz.</string>
+    <string name="arrival_help">Ha a kiválasztott autó csatlakozik, és beérsz a zónába, a telefon megkérdezi, hogy nyissa-e a garázst. Csak akkor nyit, ha azt mondod, hogy „igen”, vagy a Nyitás gombra nyomsz.</string>
     <string name="enabled">Kérdezzen érkezéskor</string>
     <string name="test_mode">Teszt mód (nem küld semmit)</string>
     <string name="grant">Következő engedély megadása</string>
     <string name="cars">Autók kiválasztása</string>
     <string name="choose_cars">Az autóid</string>
-    <string name="here">A kapunál állok: hely mentése</string>
+    <string name="here">A garázsnál állok: hely mentése</string>
     <string name="radius_hint">Zóna sugara (méter)</string>
     <string name="trial">Próba 20 mp múlva (nem nyit)</string>
     <string name="trial_started">Zárd le a telefont. %1$d másodperc múlva kérdez.</string>
@@ -32,8 +32,8 @@
     <string name="locating">Helymeghatározás…</string>
     <string name="locate_failed">Nincs pontos hely. Próbáld újra a szabadban.</string>
     <string name="place_saved">Elmentve, %1$d m pontossággal.</string>
-    <string name="place_set">a kapu helye megvan</string>
-    <string name="place_missing">a kapu helye hiányzik</string>
+    <string name="place_set">a garázs helye megvan</string>
+    <string name="place_missing">a garázs helye hiányzik</string>
     <string name="setup_state">Autók: %1$d, %2$s</string>
     <string name="log_title">Napló</string>
     <string name="need_location">Pontos hely</string>
@@ -45,8 +45,8 @@
     <string name="need_battery">Nincs akkumulátor-korlátozás</string>
     <string name="watching">Figyelem az érkezést</string>
     <string name="channel_watch">Figyelés vezetés közben</string>
-    <string name="channel_ask">Kapukérdés</string>
-    <string name="ask_question">Nyissam a kaput?</string>
+    <string name="channel_ask">Garázskérdés</string>
+    <string name="ask_question">Nyissam a garázst?</string>
     <string name="ask_tap">Koppints a válaszhoz</string>
     <string name="ask_yes">Nyitás</string>
     <string name="ask_no">Nem</string>

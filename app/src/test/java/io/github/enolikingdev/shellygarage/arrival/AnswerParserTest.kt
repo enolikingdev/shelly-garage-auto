@@ -28,5 +28,5 @@ class AnswerParserTest {
         check(Answer.UNKNOWN, "idén", "igen")
     }
 
-    @Test fun ownQuestionIsNotAnAnswer() = check(Answer.UNKNOWN, "nyissam a kaput")
+    @Test fun ownQuestionIsNotAnAnswer() = check(Answer.UNKNOWN, "nyissam a garázst")
 }
