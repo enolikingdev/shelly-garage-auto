@@ -54,4 +54,9 @@
     <string name="ask_use_buttons">Use the buttons.</string>
     <string name="ask_declined">OK, not opening.</string>
     <string name="ask_test_result">Test: it would open now. Nothing was sent.</string>
+    <string name="need_voice">Text-to-speech engine</string>
+    <string name="need_recognizer">Speech recognizer with microphone access</string>
+    <string name="recognizer_help">Permissions → Microphone: this app needs it too, because it listens to your answer.</string>
+    <string name="no_store">Play Store not found. Install Google speech services.</string>
+    <string name="ask_cannot_listen">Cannot listen right now (error %1$d). Use the buttons.</string>
 </resources>

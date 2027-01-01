@@ -3,6 +3,7 @@ package io.github.enolikingdev.shellygarage.arrival
 import android.Manifest
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Location
@@ -64,6 +65,33 @@ class ArrivalActivity : AppCompatActivity() {
         }) {
             startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, packageUri))
         })
+        add(Need(R.string.need_voice, { SpeechSetup.ttsEngine(this@ArrivalActivity) != null }) {
+            installSpeech()
+        })
+        add(Need(R.string.need_recognizer, {
+            SpeechSetup.recognizerCanListen(this@ArrivalActivity)
+        }) {
+            val recognizer = SpeechSetup.recognizer(this@ArrivalActivity)
+            if (recognizer == null) installSpeech()
+            else {
+                status.setText(R.string.recognizer_help)
+                startActivity(
+                    Intent(
+                        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", recognizer, null),
+                    )
+                )
+            }
+        })
+    }
+
+    private fun installSpeech() {
+        val page = Uri.parse("market://details?id=${SpeechSetup.GOOGLE_SPEECH}")
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, page))
+        } catch (e: ActivityNotFoundException) {
+            status.setText(R.string.no_store)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

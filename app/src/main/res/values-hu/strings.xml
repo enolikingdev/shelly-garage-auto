@@ -54,4 +54,9 @@
     <string name="ask_use_buttons">Használd a gombokat.</string>
     <string name="ask_declined">Rendben, nem nyitom.</string>
     <string name="ask_test_result">Teszt: most nyitnám. Nem küldtem semmit.</string>
+    <string name="need_voice">Felolvasó a telefonon</string>
+    <string name="need_recognizer">Beszédfelismerő, mikrofonengedéllyel</string>
+    <string name="recognizer_help">Engedélyek → Mikrofon: ennek az appnak is kell, mert ez hallgatja a válaszod.</string>
+    <string name="no_store">Nincs Play Áruház. Telepítsd a Google beszédszolgáltatását.</string>
+    <string name="ask_cannot_listen">Most nem hallak (hibakód: %1$d). Használd a gombokat.</string>
 </resources>

@@ -74,7 +74,11 @@ class AskActivity : AppCompatActivity() {
         audio = getSystemService(AudioManager::class.java)
         audio.requestAudioFocus(focus)
         handler.postDelayed({ if (!decided) { store.log("Nem jött válasz"); finish() } }, VALID_MILLIS)
-        tts = TextToSpeech(this) { result -> runOnUiThread { onTtsReady(result) } }
+        tts = TextToSpeech(
+            this,
+            { result -> runOnUiThread { onTtsReady(result) } },
+            SpeechSetup.ttsEngine(this),
+        )
     }
 
     private fun onTtsReady(result: Int) {
@@ -148,7 +152,10 @@ class AskActivity : AppCompatActivity() {
         override fun onError(error: Int) {
             if (decided) return
             store.log("Beszédfelismerés hibakód: $error")
-            retry()
+            when (error) {
+                SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> retry()
+                else -> cannotListen(error)
+            }
         }
 
         override fun onReadyForSpeech(params: Bundle?) = Unit
@@ -163,6 +170,15 @@ class AskActivity : AppCompatActivity() {
     private fun retry() {
         if (attempts < 2) say("Nem értettem. Nyissam a kaput?", QUESTION)
         else status.setText(R.string.ask_use_buttons)
+    }
+
+    /** The recognizer itself failed, so asking again would not help. */
+    private fun cannotListen(error: Int) {
+        if (!SpeechSetup.recognizerCanListen(this)) {
+            store.log("A beszédfelismerőnek nincs mikrofonengedélye")
+        }
+        status.text = getString(R.string.ask_cannot_listen, error)
+        tts?.speak("Most nem hallak. Használd a gombokat.", TextToSpeech.QUEUE_FLUSH, null, NOTICE)
     }
 
     private fun decline() {
@@ -235,6 +251,7 @@ class AskActivity : AppCompatActivity() {
         private const val EXTRA_TRIAL = "trial"
         private const val QUESTION = "question"
         private const val LAST_WORDS = "last"
+        private const val NOTICE = "notice"
         private val HUNGARIAN = Locale.forLanguageTag("hu-HU")
 
         fun intent(context: Context, trial: Boolean): Intent =
